@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 
 	"github.com/amitshekhariitbhu/go-backend-clean-architecture/domain"
 	"github.com/amitshekhariitbhu/go-backend-clean-architecture/mongo"
@@ -50,4 +51,32 @@ func (tr *taskRepository) FetchByUserID(c context.Context, userID string) ([]dom
 	}
 
 	return tasks, err
+}
+
+func (tr *taskRepository) Update(c context.Context, id string, userID string, title string) error {
+	collection := tr.database.Collection(tr.collection)
+
+	idHex, err := primitive.ObjectIDFromHex(id)
+	if err != nil {
+		return err
+	}
+
+	userIDHex, err := primitive.ObjectIDFromHex(userID)
+	if err != nil {
+		return err
+	}
+
+	filter := bson.M{"_id": idHex, "userID": userIDHex}
+	update := bson.M{"$set": bson.M{"title": title}}
+
+	result, err := collection.UpdateOne(c, filter, update)
+	if err != nil {
+		return err
+	}
+
+	if result.MatchedCount == 0 {
+		return errors.New("task not found")
+	}
+
+	return nil
 }

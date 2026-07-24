@@ -51,6 +51,20 @@ func (_m *TaskUsecase) FetchByUserID(c context.Context, userID string) ([]domain
 	return r0, r1
 }
 
+// Update provides a mock function with given fields: c, id, userID, title
+func (_m *TaskUsecase) Update(c context.Context, id string, userID string, title string) error {
+	ret := _m.Called(c, id, userID, title)
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(context.Context, string, string, string) error); ok {
+		r0 = rf(c, id, userID, title)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
 type mockConstructorTestingTNewTaskUsecase interface {
 	mock.TestingT
 	Cleanup(func())

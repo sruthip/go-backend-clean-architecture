@@ -30,3 +30,9 @@ func (tu *taskUsecase) FetchByUserID(c context.Context, userID string) ([]domain
 	defer cancel()
 	return tu.taskRepository.FetchByUserID(ctx, userID)
 }
+
+func (tu *taskUsecase) Update(c context.Context, id string, userID string, title string) error {
+	ctx, cancel := context.WithTimeout(c, tu.contextTimeout)
+	defer cancel()
+	return tu.taskRepository.Update(ctx, id, userID, title)
+}

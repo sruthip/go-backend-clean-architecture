@@ -19,9 +19,11 @@ type Task struct {
 type TaskRepository interface {
 	Create(c context.Context, task *Task) error
 	FetchByUserID(c context.Context, userID string) ([]Task, error)
+	Update(c context.Context, id string, userID string, title string) error
 }
 
 type TaskUsecase interface {
 	Create(c context.Context, task *Task) error
 	FetchByUserID(c context.Context, userID string) ([]Task, error)
+	Update(c context.Context, id string, userID string, title string) error
 }

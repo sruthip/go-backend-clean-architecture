@@ -19,4 +19,5 @@ func NewTaskRouter(env *bootstrap.Env, timeout time.Duration, db mongo.Database,
 	}
 	group.GET("/task", tc.Fetch)
 	group.POST("/task", tc.Create)
+	group.PUT("/task/:id", tc.Update)
 }

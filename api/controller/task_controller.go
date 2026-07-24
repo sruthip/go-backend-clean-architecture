@@ -52,3 +52,26 @@ func (u *TaskController) Fetch(c *gin.Context) {
 
 	c.JSON(http.StatusOK, tasks)
 }
+
+func (tc *TaskController) Update(c *gin.Context) {
+	var request domain.Task
+
+	err := c.ShouldBind(&request)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, domain.ErrorResponse{Message: err.Error()})
+		return
+	}
+
+	id := c.Param("id")
+	userID := c.GetString("x-user-id")
+
+	err = tc.TaskUsecase.Update(c, id, userID, request.Title)
+	if err != nil {
+		c.JSON(http.StatusNotFound, domain.ErrorResponse{Message: "Task not found"})
+		return
+	}
+
+	c.JSON(http.StatusOK, domain.SuccessResponse{
+		Message: "Task updated successfully",
+	})
+}
